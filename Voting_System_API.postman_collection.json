@@ -1,0 +1,2644 @@
+{
+  "info": {
+    "_postman_id": "cf7793f3-32c1-4dc0-bdc9-7cf22b6bed16",
+    "name": "Voting System API",
+    "description": "Educational FastAPI voting system. Requests are manual test cases; some require registration, voting, deletion or a server restart before sending. Use only fictional credentials. See README.md for setup.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Registration",
+      "item": [
+        {
+          "name": "REG01 - Successful Registration",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/register?name=James&password=Kigali123&secret_word=Mountain",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "register"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REG02 - Duplicate Registration",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/register?name=James&password=Kigali123&secret_word=Mountain",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "register"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REG03 - Empty Name",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/register?name=&password=Kigali123&secret_word=Mountain",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "register"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": ""
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REG04 - Short Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/register?name=Peter&password=12345&secret_word=Mountain",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "register"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "password",
+                  "value": "12345"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REG05 - Missing Parameters",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/register?name=James&secret_word=Mountain",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "register"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REG06 - Empty Secret Word",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/register?name=Peter&password=Kigali123&secret_word=",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "register"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "secret_word",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REG07 - Duplicate Name (Capitalisation)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/register?name=JAMES&password=Kigali123&secret_word=Mountain",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "register"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "JAMES"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REG08 - Register Second Voter",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/register?name=Peter&password=Kigali123&secret_word=Mountain",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "register"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Login",
+      "item": [
+        {
+          "name": "LOG01 - Successful Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/login?name=James&password=Kigali123",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOG02 - Incorrect Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/login?name=James&password=Wrong123",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "password",
+                  "value": "Wrong123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOG03 - User Not Found",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/login?name=Peter&password=Kigali123",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOG04 - Empty Name",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/login?name=&password=Kigali123",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": ""
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOG05 - Empty Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/login?name=James&password=",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "password",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOG06 - Capitalisation Check",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/login?name=JAMES&password=Kigali123",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "JAMES"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Forgot Password",
+      "item": [
+        {
+          "name": "FP01 - Successful Identity Verification",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/forgot_password?name=James&secret_word=Mountain",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "forgot_password"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FP02 - Incorrect Secret Word",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/forgot_password?name=James&secret_word=Ocean",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "forgot_password"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Ocean"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FP03 - User Not Found",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/forgot_password?name=Peter&secret_word=Mountain",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "forgot_password"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FP04 - Empty Name",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/forgot_password?name=&secret_word=Mountain",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "forgot_password"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": ""
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FP05 - Empty Secret Word",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/forgot_password?name=James&secret_word=",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "forgot_password"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "secret_word",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Reset Password",
+      "item": [
+        {
+          "name": "RP01 - Successful Password Reset",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/reset_password?name=James&secret_word=Mountain&new_password=Rwanda123",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "reset_password"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                },
+                {
+                  "key": "new_password",
+                  "value": "Rwanda123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RP02 - Login With Old Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/login?name=James&password=Kigali123",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RP03 - Login With New Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/login?name=James&password=Rwanda123",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "password",
+                  "value": "Rwanda123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RP04 - Incorrect Secret Word",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/reset_password?name=James&secret_word=Ocean&new_password=Test123",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "reset_password"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Ocean"
+                },
+                {
+                  "key": "new_password",
+                  "value": "Test123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RP05 - User Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/reset_password?name=Peter&secret_word=Mountain&new_password=Test123",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "reset_password"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                },
+                {
+                  "key": "new_password",
+                  "value": "Test123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RP06 - Short New Password",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/reset_password?name=James&secret_word=Mountain&new_password=12345",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "reset_password"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                },
+                {
+                  "key": "new_password",
+                  "value": "12345"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RP07 - Empty New Password",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/reset_password?name=James&secret_word=Mountain&new_password=",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "reset_password"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "secret_word",
+                  "value": "Mountain"
+                },
+                {
+                  "key": "new_password",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 - Candidate Management",
+      "item": [
+        {
+          "name": "CAN01 - View All Candidates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/all_candidates",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "all_candidates"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN02 - Find Candidate by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/find_candidate?id=2",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "find_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN03 - Candidate Not Found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/find_candidate?id=99",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "find_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "99"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN04 - Negative Candidate ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/find_candidate?id=-1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "find_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "-1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN05 - Invalid ID Data Type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/find_candidate?id=hello",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "find_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "hello"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN06 - Successful Candidate Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/search_candidates?name=Chris",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "search_candidates"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Chris"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN07 - Partial Name Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/search_candidates?name=Chr",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "search_candidates"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Chr"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN08 - Case Insensitive Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/search_candidates?name=CHRIS",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "search_candidates"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "CHRIS"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN09 - No Matching Candidates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/search_candidates?name=Peter",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "search_candidates"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN10 - Empty Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/search_candidates?name=",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "search_candidates"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN11 - Add Candidate Successfully",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Daniel\",\r\n    \"description\": \"Candidate 4\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/add_candidate",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "add_candidate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN12 - Duplicate Candidate",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Daniel\",\r\n    \"description\": \"Candidate 4\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/add_candidate",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "add_candidate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN13 - Empty Candidate Name",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"\",\r\n    \"description\": \"Candidate 4\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/add_candidate",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "add_candidate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN14 - Missing Required Field",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Peter\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/add_candidate",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "add_candidate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN15 - Invalid Data Type",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": 123,\r\n    \"description\": \"Candidate 5\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/add_candidate",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "add_candidate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN16 - Update Candidate Successfully",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Christian\",\r\n    \"description\": \"Student representative\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/update_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "update_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN17 - Update Nonexistent Candidate",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Christian\",\r\n    \"description\": \"Student representative\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/update_candidate?id=99",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "update_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "99"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN18 - Duplicate Candidate Name",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"David\",\r\n    \"description\": \"Student representative\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/update_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "update_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN19 - Missing Required Field",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Christian\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/update_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "update_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN20 - Invalid Data Type",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Christian\",\r\n    \"description\": 123\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/update_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "update_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN21 - Update Description Only",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"description\": \"School president candidate\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/patch_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "patch_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN22 - Update Name Only",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Christian\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/patch_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "patch_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN23 - Update Nonexistent Candidate",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"description\": \"Updated candidate description\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/patch_candidate?id=99",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "patch_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "99"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN24 - Empty Request Body",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/patch_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "patch_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN25 - Invalid Data Type",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": 123\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/patch_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "patch_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN26 - Duplicate Candidate Name",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"David\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/patch_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "patch_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN27 - Empty Field",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"description\": \"\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/patch_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "patch_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN28 - Delete Candidate Successfully",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/delete_candidate?id=2",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "delete_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN29 - Delete Nonexistent Candidate",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/delete_candidate?id=2",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "delete_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN30 - Negative Candidate ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/delete_candidate?id=-1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "delete_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "-1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN31 - Invalid Candidate ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/delete_candidate?id=hello",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "delete_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "hello"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN32 - Generate ID After Deletion",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Daniel\",\r\n    \"description\": \"Candidate 4\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/add_candidate",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "add_candidate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN33 - Delete Candidate With Existing Votes",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/delete_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "delete_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN34 - View Empty Candidate List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/all_candidates",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "all_candidates"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN35 - Reject Name Change After Voting",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Christian\",\r\n    \"description\": \"Student representative\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/update_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "update_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN36 - Reject Partial Name Change After Voting",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Christian\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/patch_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "patch_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN37 - Allow Description Update After Voting",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"description\": \"School president candidate\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/patch_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "patch_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CAN38 - Allow PUT With Unchanged Name After Voting",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Chris\",\r\n    \"description\": \"Student council president candidate\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/update_candidate?id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "update_candidate"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 - Voting",
+      "item": [
+        {
+          "name": "VOT01 - Cast Vote Successfully",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/cast_vote?name=James&password=Kigali123&candidate_id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "cast_vote"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "candidate_id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VOT02 - Duplicate Vote",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/cast_vote?name=James&password=Kigali123&candidate_id=2",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "cast_vote"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "candidate_id",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VOT03 - Unregistered Voter",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/cast_vote?name=Peter&password=Kigali123&candidate_id=2",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "cast_vote"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "candidate_id",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VOT04 - Incorrect Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/cast_vote?name=James&password=Wrong123&candidate_id=2",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "cast_vote"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "James"
+                },
+                {
+                  "key": "password",
+                  "value": "Wrong123"
+                },
+                {
+                  "key": "candidate_id",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VOT05 - Nonexistent Candidate",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/cast_vote?name=Peter&password=Kigali123&candidate_id=99",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "cast_vote"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "candidate_id",
+                  "value": "99"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VOT06 - Negative Candidate ID",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/cast_vote?name=Peter&password=Kigali123&candidate_id=-1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "cast_vote"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "candidate_id",
+                  "value": "-1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VOT07 - Invalid Data Type",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/cast_vote?name=Peter&password=Kigali123&candidate_id=hello",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "cast_vote"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "candidate_id",
+                  "value": "hello"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VOT08 - Empty Required Field",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/cast_vote?name=Peter&password=&candidate_id=2",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "cast_vote"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "password",
+                  "value": ""
+                },
+                {
+                  "key": "candidate_id",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VOT09 - Second Voter Successfully Votes",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/cast_vote?name=Peter&password=Kigali123&candidate_id=2",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "cast_vote"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Peter"
+                },
+                {
+                  "key": "password",
+                  "value": "Kigali123"
+                },
+                {
+                  "key": "candidate_id",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "07 - Election Results",
+      "item": [
+        {
+          "name": "RES01 - View Results Before Voting",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/results",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "results"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RES02 - View Results After Voting",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/results",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "results"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RES03 - Verify Multiple Votes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/results",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "results"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RES04 - Results With No Candidates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/results",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "results"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "08 - Election Winner",
+      "item": [
+        {
+          "name": "WIN01 - Declare Winner With No Votes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/winner",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "winner"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "WIN02 - Declare Single Winner",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/winner",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "winner"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "WIN03 - Election Tie",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/winner",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "winner"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "WIN04 - Declare Winner With No Candidates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/winner",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "winner"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
